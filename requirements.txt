@@ -1,3 +1,7 @@
 anthropic
+anyascii
+pydantic
+pytest
 python-dotenv
+rapidfuzz
 requests

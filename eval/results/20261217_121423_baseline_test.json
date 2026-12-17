@@ -1,0 +1,67 @@
+{
+ "label": "baseline",
+ "split": "test",
+ "summary": {
+  "positives": 404,
+  "negatives": 105,
+  "recall": 66.8,
+  "false_positive_rate": 0.0,
+  "recall_people": 46.4,
+  "recall_companies": 89.1,
+  "fpr_people": 0.0,
+  "fpr_companies": 0.0,
+  "by_variation": {
+   "accents_removed": {
+    "recall": 54.5,
+    "n": 11
+   },
+   "exact": {
+    "recall": 100.0,
+    "n": 100
+   },
+   "extra_middle": {
+    "recall": 19.6,
+    "n": 46
+   },
+   "middle_removed": {
+    "recall": 4.3,
+    "n": 23
+   },
+   "reordered": {
+    "recall": 30.4,
+    "n": 46
+   },
+   "sanctioned_first+uk_surname": {
+    "fpr": 0.0,
+    "n": 12
+   },
+   "suffix_changed": {
+    "recall": 98.1,
+    "n": 54
+   },
+   "suffix_removed": {
+    "recall": 100.0,
+    "n": 25
+   },
+   "typo": {
+    "recall": 62.6,
+    "n": 99
+   },
+   "uk_company": {
+    "fpr": 0.0,
+    "n": 33
+   },
+   "uk_first+sanctioned_surname": {
+    "fpr": 0.0,
+    "n": 8
+   },
+   "uk_officer": {
+    "fpr": 0.0,
+    "n": 52
+   }
+  },
+  "avg_ms": 6.91,
+  "p95_ms": 49.89
+ },
+ "rows_file": "20261217_121423_baseline_test_rows.json (kept locally, not in git: contains personal names)"
+}
