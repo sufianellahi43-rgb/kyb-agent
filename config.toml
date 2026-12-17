@@ -1,0 +1,97 @@
+# Settings for sanctions matching and the risk rating.
+# Change values here rather than in the code. Read by config.py.
+
+[sanctions]
+# Only entities on at least one of these OpenSanctions datasets are loaded and
+# screened. Names must match the "dataset" column of targets.simple.csv exactly.
+# Rerun load_sanctions.py after changing this list.
+allowed_datasets = [
+    "UK FCDO Sanctions List",
+    "UK HMT/OFSI Investment Bans",
+    "UN Security Council Consolidated Sanctions",
+    "EU Financial Sanctions Files (FSF)",
+    "EU Council Official Journal Sanctioned Entities",
+    "US OFAC Specially Designated Nationals (SDN) List",
+]
+
+# Final name score (0-100) needed to report a match. Tuned on the dev set,
+# see DESIGN.md for the trade-off.
+person_threshold = 88
+company_threshold = 88
+
+# Words that appear in more than this many list names are too common to use
+# for finding candidates (e.g. "al", "muhammad", "obshchestvo")
+common_token_min_freq = 1000
+
+# Two words count as the same word if their similarity is at least this
+# (allows one typo in a word of 5+ letters)
+token_match_ratio = 80
+
+max_matches = 5
+
+# Warn in the report if the sanctions data is older than this
+stale_after_days = 2
+
+
+[risk]
+# Points add up to a band. Rules with an "outcome" set the rating directly.
+medium_points = 20
+high_points = 50
+recent_incorporation_months = 12
+
+[risk.rules.sanctions_strong]
+description = "Strong sanctions match (name and date of birth agree, or exact company name)"
+outcome = "HIGH"
+
+[risk.rules.sanctions_possible]
+description = "Possible sanctions match that needs human review"
+outcome = "REFER"
+
+[risk.rules.sanctions_weak]
+description = "Name matches a sanctioned person but date of birth conflicts (shown for information)"
+points = 0
+
+[risk.rules.status_not_active]
+# The company has stopped or is being wound up: it gets its own outcome instead
+# of a risk rating. It and its officers are still screened.
+description = "Company is not active (dissolved, closed or being wound up)"
+outcome = "NOT ACTIVE"
+statuses = ["dissolved", "closed", "converted-closed", "removed", "liquidation"]
+
+[risk.rules.status_insolvency]
+# These companies often keep trading while insolvent, so they stay a risk rating
+description = "Company is in administration, receivership or another insolvency procedure"
+outcome = "HIGH"
+statuses = ["administration", "receivership", "voluntary-arrangement", "insolvency-proceedings"]
+
+[risk.rules.insolvency_history]
+description = "Company has insolvency history"
+points = 30
+
+[risk.rules.accounts_overdue]
+description = "Annual accounts are overdue"
+points = 20
+
+[risk.rules.confirmation_statement_overdue]
+description = "Confirmation statement is overdue"
+points = 20
+
+[risk.rules.recently_incorporated]
+description = "Company was incorporated recently"
+points = 20
+
+[risk.rules.registered_office_in_dispute]
+description = "Registered office address is in dispute"
+points = 25
+
+[risk.rules.registered_office_undeliverable]
+description = "Registered office address is undeliverable"
+points = 25
+
+[risk.rules.no_psc_transparency]
+description = "No PSCs, no PSC exemption and no PSC statement on file"
+points = 30
+
+[risk.rules.screening_incomplete]
+description = "A check failed, so the screening could not be completed"
+outcome = "INCOMPLETE"

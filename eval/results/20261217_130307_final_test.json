@@ -1,0 +1,86 @@
+{
+ "label": "final",
+ "split": "test",
+ "summary": {
+  "positives": 740,
+  "negatives": 327,
+  "recall": 97.8,
+  "recall_people": 96.2,
+  "recall_companies": 100.0,
+  "false_positive_rate": 0.9,
+  "fpr_people": 1.2,
+  "fpr_companies": 0.0,
+  "hits_by_tier": {
+   "strong": 638,
+   "possible": 86
+  },
+  "false_alerts_by_tier": {
+   "weak": 3
+  },
+  "by_variation": {
+   "accents_removed": {
+    "recall": 100.0,
+    "n": 30
+   },
+   "exact": {
+    "recall": 100.0,
+    "n": 163
+   },
+   "extra_middle": {
+    "recall": 100.0,
+    "n": 73
+   },
+   "first_initial": {
+    "recall": 78.1,
+    "n": 73
+   },
+   "hard:sanctioned_first+sanctioned_surname": {
+    "fpr": 0.0,
+    "n": 42
+   },
+   "hard:sanctioned_first+uk_surname": {
+    "fpr": 0.0,
+    "n": 22
+   },
+   "hard:uk_first+sanctioned_surname": {
+    "fpr": 0.0,
+    "n": 17
+   },
+   "middle_removed": {
+    "recall": 100.0,
+    "n": 56
+   },
+   "reordered": {
+    "recall": 100.0,
+    "n": 73
+   },
+   "suffix_changed": {
+    "recall": 100.0,
+    "n": 90
+   },
+   "suffix_removed": {
+    "recall": 100.0,
+    "n": 44
+   },
+   "typo": {
+    "recall": 100.0,
+    "n": 138
+   },
+   "uk_company": {
+    "fpr": 0.0,
+    "n": 74
+   },
+   "uk_large_company_officer": {
+    "fpr": 0.7,
+    "n": 135
+   },
+   "uk_small_company_officer": {
+    "fpr": 5.4,
+    "n": 37
+   }
+  },
+  "avg_ms": 17.44,
+  "p95_ms": 57.67
+ },
+ "rows_file": "20261217_130307_final_test_rows.json (kept locally, not in git: contains personal names)"
+}

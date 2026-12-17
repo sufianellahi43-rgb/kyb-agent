@@ -17,3 +17,14 @@ __pycache__/
 # Logs
 *.log
 logs/
+
+# Sanctions data (bulk download and generated database)
+data/
+.pytest_cache/
+
+# Eval test sets (rebuild with: py eval/build_testset.py)
+eval/testset.json
+eval/testset_dev.json
+eval/testset_test.json
+# Per-name eval rows contain real names and birth dates
+eval/results/*_rows.json
